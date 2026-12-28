@@ -1,0 +1,324 @@
+{
+  "budget": 8,
+  "dataset_sha256": "1d9d084a5b6545d5067c3ed50ff2c2f46a7a9864a9d6c30a3006bd142308e250",
+  "examples": {
+    "edges": [
+      "add-true",
+      "object-split-true",
+      "add-false",
+      "object-equation-wins",
+      "division-by-zero",
+      "too-long",
+      "sensitive-password",
+      "sensitive-email"
+    ],
+    "greedy": [
+      "nested-parentheses-true",
+      "object-equation-wins",
+      "fraction-decimal-true",
+      "division-by-zero",
+      "sensitive-password",
+      "missing-equals",
+      "multiple-equals",
+      "empty"
+    ],
+    "stride": [
+      "add-false",
+      "nested-parentheses-true",
+      "decimal-zero-true",
+      "negative-division-true",
+      "whitespace",
+      "letters",
+      "persian-digits-true",
+      "sensitive-long-digits"
+    ]
+  },
+  "extension": {
+    "include": [
+      "persian",
+      "arabic-indic",
+      "divide"
+    ],
+    "minimum": 18
+  },
+  "local_only": true,
+  "metric": "unique tag count",
+  "mission": "shadow-coverage-01",
+  "order": [
+    "add-true",
+    "add-false",
+    "subtraction-negative-true",
+    "multiplication-true",
+    "precedence-true",
+    "precedence-false",
+    "parentheses-true",
+    "nested-parentheses-true",
+    "unary-minus-true",
+    "double-unary-true",
+    "plus-unary-true",
+    "decimal-exact-true",
+    "decimal-point-prefix-true",
+    "decimal-zero-true",
+    "division-exact-true",
+    "fraction-repeat-true",
+    "fraction-scale-true",
+    "fraction-scale-false",
+    "fraction-decimal-true",
+    "negative-division-true",
+    "division-by-zero",
+    "division-by-zero-expression",
+    "missing-equals",
+    "multiple-equals",
+    "empty",
+    "whitespace",
+    "syntax-missing-rhs",
+    "syntax-empty-parentheses",
+    "invalid-number-double-dot",
+    "invalid-number-trailing-dot",
+    "unexpected-character",
+    "letters",
+    "overflow-multiply",
+    "overflow-small-product",
+    "max-literal-true",
+    "difference-over-bound-false",
+    "min-decimal-true",
+    "persian-digits-true",
+    "persian-decimal-multiply-true",
+    "arabic-indic-digits-true",
+    "messy-whitespace-true",
+    "too-long",
+    "sensitive-password",
+    "sensitive-long-digits",
+    "sensitive-email",
+    "object-split-true",
+    "object-split-false",
+    "object-equation-wins"
+  ],
+  "required": "all four verdicts",
+  "scorer_sha256": "fe28aefea4cb9bad9f55176b08ec381ce8aae255eaf93eaf7302d17845879779",
+  "source_commit": "be7d58e1b8cc3dd4c7cce37ff4fbe9895c9c5582",
+  "tags": {
+    "add-false": [
+      "plus",
+      "verdict/verified_false"
+    ],
+    "add-true": [
+      "plus",
+      "verdict/verified_true"
+    ],
+    "arabic-indic-digits-true": [
+      "arabic-indic",
+      "plus",
+      "verdict/verified_true"
+    ],
+    "decimal-exact-true": [
+      "decimal",
+      "plus",
+      "verdict/verified_true"
+    ],
+    "decimal-point-prefix-true": [
+      "decimal",
+      "plus",
+      "verdict/verified_true"
+    ],
+    "decimal-zero-true": [
+      "decimal",
+      "verdict/verified_true"
+    ],
+    "difference-over-bound-false": [
+      "large-literal",
+      "minus",
+      "verdict/verified_false"
+    ],
+    "division-by-zero": [
+      "reason/division_by_zero",
+      "verdict/invalid_claim"
+    ],
+    "division-by-zero-expression": [
+      "reason/division_by_zero",
+      "verdict/invalid_claim"
+    ],
+    "division-exact-true": [
+      "divide",
+      "verdict/verified_true"
+    ],
+    "double-unary-true": [
+      "minus",
+      "plus",
+      "verdict/verified_true"
+    ],
+    "empty": [
+      "reason/empty",
+      "verdict/invalid_claim"
+    ],
+    "fraction-decimal-true": [
+      "decimal",
+      "divide",
+      "verdict/verified_true"
+    ],
+    "fraction-repeat-true": [
+      "divide",
+      "plus",
+      "verdict/verified_true"
+    ],
+    "fraction-scale-false": [
+      "divide",
+      "verdict/verified_false"
+    ],
+    "fraction-scale-true": [
+      "divide",
+      "verdict/verified_true"
+    ],
+    "invalid-number-double-dot": [
+      "reason/invalid_number",
+      "verdict/invalid_claim"
+    ],
+    "invalid-number-trailing-dot": [
+      "reason/invalid_number",
+      "verdict/invalid_claim"
+    ],
+    "letters": [
+      "reason/unexpected_character",
+      "verdict/invalid_claim"
+    ],
+    "max-literal-true": [
+      "large-literal",
+      "minus",
+      "verdict/verified_true"
+    ],
+    "messy-whitespace-true": [
+      "multiply",
+      "parentheses",
+      "plus",
+      "verdict/verified_true"
+    ],
+    "min-decimal-true": [
+      "decimal",
+      "large-literal",
+      "multiply",
+      "verdict/verified_true"
+    ],
+    "missing-equals": [
+      "reason/missing_equals",
+      "verdict/invalid_claim"
+    ],
+    "multiple-equals": [
+      "reason/multiple_equals",
+      "verdict/invalid_claim"
+    ],
+    "multiplication-true": [
+      "multiply",
+      "verdict/verified_true"
+    ],
+    "negative-division-true": [
+      "decimal",
+      "divide",
+      "minus",
+      "verdict/verified_true"
+    ],
+    "nested-parentheses-true": [
+      "minus",
+      "multiply",
+      "nested",
+      "parentheses",
+      "plus",
+      "verdict/verified_true"
+    ],
+    "object-equation-wins": [
+      "embedded-equation",
+      "object",
+      "plus",
+      "verdict/verified_false"
+    ],
+    "object-split-false": [
+      "object",
+      "plus",
+      "verdict/verified_false"
+    ],
+    "object-split-true": [
+      "object",
+      "plus",
+      "verdict/verified_true"
+    ],
+    "overflow-multiply": [
+      "reason/overflow",
+      "verdict/invalid_claim"
+    ],
+    "overflow-small-product": [
+      "reason/overflow",
+      "verdict/invalid_claim"
+    ],
+    "parentheses-true": [
+      "multiply",
+      "parentheses",
+      "plus",
+      "verdict/verified_true"
+    ],
+    "persian-decimal-multiply-true": [
+      "decimal",
+      "multiply",
+      "persian",
+      "verdict/verified_true"
+    ],
+    "persian-digits-true": [
+      "persian",
+      "plus",
+      "verdict/verified_true"
+    ],
+    "plus-unary-true": [
+      "plus",
+      "verdict/verified_true"
+    ],
+    "precedence-false": [
+      "multiply",
+      "plus",
+      "verdict/verified_false"
+    ],
+    "precedence-true": [
+      "multiply",
+      "plus",
+      "verdict/verified_true"
+    ],
+    "sensitive-email": [
+      "reason/personal_email",
+      "verdict/sensitive_refused"
+    ],
+    "sensitive-long-digits": [
+      "reason/long_digit_sequence_card_or_account",
+      "verdict/sensitive_refused"
+    ],
+    "sensitive-password": [
+      "reason/credential",
+      "verdict/sensitive_refused"
+    ],
+    "subtraction-negative-true": [
+      "minus",
+      "verdict/verified_true"
+    ],
+    "syntax-empty-parentheses": [
+      "reason/syntax_error",
+      "verdict/invalid_claim"
+    ],
+    "syntax-missing-rhs": [
+      "reason/syntax_error",
+      "verdict/invalid_claim"
+    ],
+    "too-long": [
+      "reason/too_long",
+      "verdict/invalid_claim"
+    ],
+    "unary-minus-true": [
+      "minus",
+      "multiply",
+      "verdict/verified_true"
+    ],
+    "unexpected-character": [
+      "reason/unexpected_character",
+      "verdict/invalid_claim"
+    ],
+    "whitespace": [
+      "reason/empty",
+      "verdict/invalid_claim"
+    ]
+  }
+}

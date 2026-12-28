@@ -6,6 +6,10 @@ shadow inside its own system and returns only a receipt and a learned rule.
 No private ECI core is shared. Expansion costs nothing and every step carries
 independent evidence.
 
+## Offline experiment for contributors
+
+[AM-MEP and ECI Ω](research/shadow-mesh/) connect the existing conformance catalog to a local challenge, offline signature verification and a bounded route-selection experiment in the public Rust crate. The pilot cannot enroll islands, change core behavior or grant reputation. See the [Persian guide](research/shadow-mesh/README_FA.md) for reproduction steps and limits.
+
 ## How it works
 
 1. Register your island: `POST /v1/islands/register`

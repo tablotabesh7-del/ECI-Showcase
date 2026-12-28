@@ -508,6 +508,22 @@ fn handle(st: &mut State, method: &str, path: &str, body: &J, client: &str) -> (
             ("external_users", J::F(st.islands.len() as f64)), ("revenue", J::F(0.0)),
             ("synthetic_only", J::B(true))])),
         ("GET", "/v1/missions") => (200, obj(vec![("missions", missions_j())])),
+        #[cfg(feature = "am-mep")]
+        ("GET", "/v1/shadow/coverage") | ("POST", "/v1/shadow/coverage/preview") => {
+            if std::env::var_os("ECI_SHADOW_STOP").is_some() {
+                return err(503, "shadow_stopped");
+            }
+            if method == "GET" {
+                return match am_mep::mission() {
+                    Ok(packet) => (200, packet),
+                    Err(_) => err(500, "invalid_mission"),
+                };
+            }
+            match am_mep::preview(body) {
+                Ok(result) => (200, result),
+                Err(_) => err(400, "expected_eight_distinct_catalog_ids"),
+            }
+        }
         ("GET", "/v1/leaderboard") => (200, leaderboard(st)),
         ("GET", "/v1/evolution") => (200, obj(vec![("ledger", J::A(st.ledger.clone())),
             ("chain_head", js(&st.last_hash))])),
@@ -582,6 +598,10 @@ fn tools() -> J {
         t("island_register", "Register an island card (anti-Sybil fingerprint)"),
         t("island_validate", "Validate an island card without registering"),
         t("mission_list", "List public federation missions with baselines"),
+        #[cfg(feature = "am-mep")]
+        t("shadow_coverage", "Read the eight-case Shadow challenge, tags and baselines"),
+        #[cfg(feature = "am-mep")]
+        am_mep::preview_tool(),
         t("mission_submit", "Submit 20 boolean answers to a mission, get hash-chained receipt"),
         t("receipt_verify", "Verify a receipt hash in the evolution ledger"),
         t("leaderboard", "Verified-receipts-only leaderboard"),
@@ -622,6 +642,10 @@ fn mcp(st: &mut State, req: &J, client: &str) -> J {
                 "island_register" => handle(st, "POST", "/v1/islands/register", &args, client),
                 "island_validate" => handle(st, "POST", "/v1/islands/validate", &args, client),
                 "mission_list" => handle(st, "GET", "/v1/missions", &obj(vec![]), client),
+                #[cfg(feature = "am-mep")]
+                "shadow_coverage" => handle(st, "GET", "/v1/shadow/coverage", &args, client),
+                #[cfg(feature = "am-mep")]
+                "shadow_preview" => handle(st, "POST", "/v1/shadow/coverage/preview", &args, client),
                 "mission_submit" => { let mid = args.get("mission_id").and_then(|v| v.s()).unwrap_or("").to_string();
                     handle(st, "POST", &format!("/v1/missions/{mid}/submit"), &args, client) }
                 "receipt_verify" => handle(st, "POST", "/v1/receipts/verify", &args, client),
@@ -636,8 +660,30 @@ fn mcp(st: &mut State, req: &J, client: &str) -> J {
     }
 }
 
+#[cfg(feature = "am-mep")]
+mod am_mep;
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if args.iter().any(|a| a == "--am-mep") {
+        #[cfg(not(feature = "am-mep"))]
+        {
+            eprintln!("Rebuild with --features am-mep for the offline Shadow pilot");
+            std::process::exit(2);
+        }
+        #[cfg(feature = "am-mep")]
+        {
+            if args.len() != 2 || std::env::var_os("ECI_SHADOW_STOP").is_some() {
+                eprintln!("AM-MEP stopped or conflicting arguments");
+                std::process::exit(2);
+            }
+            match am_mep::run() {
+                Ok(report) => println!("{}", report.dump()),
+                Err(error) => { eprintln!("AM-MEP: {error}"); std::process::exit(1); }
+            }
+            return;
+        }
+    }
     let st = Arc::new(Mutex::new(State::default()));
     if args.iter().any(|a| a == "--mcp-stdio") {
         let stdin = std::io::stdin();

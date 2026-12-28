@@ -1,0 +1,48 @@
+{
+  "acceptance_rule": "Cover all verdicts and exceed the stronger baseline by at least one tag.",
+  "authors": [
+    {
+      "handle": "local-greedy",
+      "role": "local example"
+    }
+  ],
+  "baseline": "Best of stride and first/last per verdict; frozen catalog v1",
+  "dataset": {
+    "id": "eci-arithmetic-v3-48",
+    "sha256": "1d9d084a5b6545d5067c3ed50ff2c2f46a7a9864a9d6c30a3006bd142308e250",
+    "source": "conformance/vectors.json",
+    "visibility": "synthetic"
+  },
+  "hypothesis": "Greedy selection covers more tags and includes all four verdicts.",
+  "id": "shadow-coverage-01",
+  "independent_review": {
+    "receipt_sha256": null,
+    "reviewer": null,
+    "status": "not_started"
+  },
+  "limitations": [
+    "Public synthetic cases. Tag coverage alone cannot establish defect detection, independence or generalization."
+  ],
+  "method": "Run python arena.py example. Maximize marginal tag gain with source order ties and reserve one slot per missing verdict.",
+  "metrics": [
+    {
+      "direction": "higher-is-better",
+      "name": "covered",
+      "primary": true,
+      "unit": "tags"
+    }
+  ],
+  "research_question": "Can eight cases cover more tags than both fixed baselines?",
+  "result": {
+    "artifact_sha256": "6caf64dffe57c128ce2e7e17fbd05ae75660ce3177cf056eeed6fa7f6c94e4c2",
+    "metrics": {
+      "covered": 18,
+      "delta": 3
+    },
+    "notes": "Local exploratory run. No preregistration or independent review."
+  },
+  "schema_version": "eci-research-experiment-v1",
+  "seed": 0,
+  "status": "completed",
+  "title": "Select eight ECI cases for a quick review"
+}

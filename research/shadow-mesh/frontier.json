@@ -1,0 +1,44 @@
+{
+  "coverage": [
+    "arabic-indic",
+    "decimal",
+    "embedded-equation",
+    "minus",
+    "multiply",
+    "nested",
+    "object",
+    "parentheses",
+    "persian",
+    "plus",
+    "reason/credential",
+    "reason/division_by_zero",
+    "reason/missing_equals",
+    "reason/multiple_equals",
+    "verdict/invalid_claim",
+    "verdict/sensitive_refused",
+    "verdict/verified_false",
+    "verdict/verified_true"
+  ],
+  "max_by_parsed_count": {
+    "2": 17,
+    "3": 18,
+    "4": 18,
+    "5": 18,
+    "6": 18
+  },
+  "maximum": 18,
+  "selection": {
+    "alias": "local-frontier",
+    "ids": [
+      "nested-parentheses-true",
+      "persian-decimal-multiply-true",
+      "arabic-indic-digits-true",
+      "object-equation-wins",
+      "division-by-zero",
+      "sensitive-password",
+      "missing-equals",
+      "multiple-equals"
+    ],
+    "mission": "shadow-coverage-01"
+  }
+}

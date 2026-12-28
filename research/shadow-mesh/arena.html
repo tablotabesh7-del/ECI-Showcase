@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECI Shadow • میدان انتخاب نمونه</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ed;color:#152f33;font:15px/1.85 Tahoma,Arial,sans-serif}
+main,header{max-width:1120px;margin:auto;padding:22px 4%}header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}header b{font:800 19px Arial;letter-spacing:2px}
+.hero{background:#103638;color:#fff;border-radius:22px;padding:24px 5%;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+h1{font-size:clamp(23px,3vw,34px);line-height:1.55;margin:10px 0}p,h2{margin:6px 0}h2{font-size:18px}small{color:#596e6c}.hero p{color:#d2e7dd}.hero small{color:#b4edaf}
+#dial{display:grid;place-items:center;width:146px;aspect-ratio:1;border-radius:50%;background:conic-gradient(#c2f67e var(--p),#326061 0)}
+#dial div{display:grid;place-items:center;align-content:center;background:#103638;border-radius:50%;width:126px;height:126px}#points{font:700 33px Arial}
+button,input{font:inherit;border:1px solid #c1cfc7;background:#fff;color:inherit;padding:6px 14px;border-radius:10px;cursor:pointer}button:disabled{opacity:.55;cursor:default}
+button:hover:not(:disabled),button.on{border-color:#26786a;background:#ddf0df}button.primary{background:#146555;color:white;border:0}button.primary:hover:not(:disabled){background:#12443d}
+.bar{margin:16px 0;padding:13px;border:1px solid #d5dcd5;border-radius:14px;background:#fff}
+#state{font-size:14px;color:#126557}#state.bad{color:#9e3b18}#criteria span{display:inline-block;margin:3px;padding:3px 9px;border-radius:8px;background:#f2e7da;font-size:13px}
+#criteria .hit{background:#d9eedc;color:#104e3e}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:8px;margin:12px 0}
+#cards button{text-align:left;padding:10px 13px;overflow-wrap:anywhere;line-height:1.5}#cards b{display:block;font:600 14px/1.6 monospace}#cards small{display:block;font:12px/1.6 monospace}
+input{cursor:text;max-width:100%;width:210px}details{padding:10px 0}summary{cursor:pointer}footer{margin-top:24px;border-top:1px solid #d1d8ce;padding:16px 0}
+@media(max-width:610px){.hero{grid-template-columns:1fr}#dial{justify-self:center}main{padding-top:0}header b{font-size:15px}}
+</style>
+<header><b dir="ltr">ECI <span style="color:#207865">/</span> SHADOW</b><small>میدان ۰۱ · اجرای آفلاین</small></header>
+<main>
+<section class="hero"><div><small>چالش انتخاب نمونه از میان ۴۸ مورد</small>
+<h1>هشت انتخاب برای پوشش سه ویژگی</h1>
+<p>هر چهار نوع نتیجه را حفظ کن و به سقف ۱۸ برچسب برس. این بار باید ارقام فارسی، ارقام عربی و عمل تقسیم هم در انتخابت باشند.</p>
+<p>دو روش پایه ۱۱ و ۱۵ برچسب را پوشش می‌دهند. از انتخاب چندزبانه شروع کن و با جابه‌جایی یک مورد، تقسیم را هم اضافه کن.</p></div>
+<div id="dial"><div><strong id="points" dir="ltr"></strong><small>از ۲۸ برچسب</small></div></div></section>
+<div class="bar">
+<div class="row"><b id="count"></b><span role="status" id="state"></span></div>
+<div id="criteria"></div>
+<details><summary>کدام برچسب‌ها جا افتاده‌اند؟</summary><div id="gaps" dir="ltr"></div></details>
+<div class="row"><div><button data-e="edges">خط پایهٔ دو سر</button> <button data-e="stride">فاصلهٔ ثابت</button> <button data-e="greedy">روش حریصانه</button> <button data-e="multi">چندزبانه</button> <button data-e="clear">پاک کردن</button></div></div>
+</div>
+<div class="row"><h2>انتخاب نمونه‌ها</h2><button id="filter">فقط انتخاب‌شده‌ها</button></div>
+<small>روی کارت بزن تا انتخاب یا حذف شود. علامت مثبت تعداد برچسب‌های تازه را نشان می‌دهد. برای انتخاب مورد تازه در فهرست پر، یکی را حذف کن.</small>
+<div id="cards" dir="ltr"></div>
+<div class="bar row"><div><label>نام مستعار عمومی <input id="alias" dir="ltr" value="guest-01" maxlength="40"></label><br><small>۲ تا ۴۰ نویسه، شروع با حرف کوچک انگلیسی، سپس حروف کوچک، عدد یا خط تیره</small></div>
+<button class="primary" id="download">دریافت انتخاب با قالب JSON</button></div>
+<footer>این صفحه فقط انتخاب‌ها را روی همین دستگاه امتیاز می‌دهد. فایل خروجی شامل شناسهٔ چالش، نام مستعار و شناسهٔ هشت نمونه است. برای ساخت رسید از <bdi>arena.py score</bdi> در بسته استفاده کن. داده‌ها مصنوعی‌اند و پوشش برچسب‌ها معیاری برای دقت مدل یا اعتبار علمی نیست.</footer>
+</main>
+<script id="data" type="application/json">{
+  "budget": 8,
+  "dataset_sha256": "1d9d084a5b6545d5067c3ed50ff2c2f46a7a9864a9d6c30a3006bd142308e250",
+  "examples": {
+    "edges": [
+      "add-true",
+      "object-split-true",
+      "add-false",
+      "object-equation-wins",
+      "division-by-zero",
+      "too-long",
+      "sensitive-password",
+      "sensitive-email"
+    ],
+    "greedy": [
+      "nested-parentheses-true",
+      "object-equation-wins",
+      "fraction-decimal-true",
+      "division-by-zero",
+      "sensitive-password",
+      "missing-equals",
+      "multiple-equals",
+      "empty"
+    ],
+    "multi": [
+      "nested-parentheses-true",
+      "persian-decimal-multiply-true",
+      "arabic-indic-digits-true",
+      "object-equation-wins",
+      "division-by-zero",
+      "sensitive-password",
+      "missing-equals",
+      "multiple-equals"
+    ],
+    "stride": [
+      "add-false",
+      "nested-parentheses-true",
+      "decimal-zero-true",
+      "negative-division-true",
+      "whitespace",
+      "letters",
+      "persian-digits-true",
+      "sensitive-long-digits"
+    ]
+  },
+  "extension": {
+    "include": [
+      "persian",
+      "arabic-indic",
+      "divide"
+    ],
+    "minimum": 18
+  },
+  "local_only": true,
+  "metric": "unique tag count",
+  "mission": "shadow-coverage-01",
+  "order": [
+    "add-true",
+    "add-false",
+    "subtraction-negative-true",
+    "multiplication-true",
+    "precedence-true",
+    "precedence-false",
+    "parentheses-true",
+    "nested-parentheses-true",
+    "unary-minus-true",
+    "double-unary-true",
+    "plus-unary-true",
+    "decimal-exact-true",
+    "decimal-point-prefix-true",
+    "decimal-zero-true",
+    "division-exact-true",
+    "fraction-repeat-true",
+    "fraction-scale-true",
+    "fraction-scale-false",
+    "fraction-decimal-true",
+    "negative-division-true",
+    "division-by-zero",
+    "division-by-zero-expression",
+    "missing-equals",
+    "multiple-equals",
+    "empty",
+    "whitespace",
+    "syntax-missing-rhs",
+    "syntax-empty-parentheses",
+    "invalid-number-double-dot",
+    "invalid-number-trailing-dot",
+    "unexpected-character",
+    "letters",
+    "overflow-multiply",
+    "overflow-small-product",
+    "max-literal-true",
+    "difference-over-bound-false",
+    "min-decimal-true",
+    "persian-digits-true",
+    "persian-decimal-multiply-true",
+    "arabic-indic-digits-true",
+    "messy-whitespace-true",
+    "too-long",
+    "sensitive-password",
+    "sensitive-long-digits",
+    "sensitive-email",
+    "object-split-true",
+    "object-split-false",
+    "object-equation-wins"
+  ],
+  "required": "all four verdicts",
+  "scorer_sha256": "fe28aefea4cb9bad9f55176b08ec381ce8aae255eaf93eaf7302d17845879779",
+  "source_commit": "be7d58e1b8cc3dd4c7cce37ff4fbe9895c9c5582",
+  "tags": {
+    "add-false": [
+      "plus",
+      "verdict/verified_false"
+    ],
+    "add-true": [
+      "plus",
+      "verdict/verified_true"
+    ],
+    "arabic-indic-digits-true": [
+      "arabic-indic",
+      "plus",
+      "verdict/verified_true"
+    ],
+    "decimal-exact-true": [
+      "decimal",
+      "plus",
+      "verdict/verified_true"
+    ],
+    "decimal-point-prefix-true": [
+      "decimal",
+      "plus",
+      "verdict/verified_true"
+    ],
+    "decimal-zero-true": [
+      "decimal",
+      "verdict/verified_true"
+    ],
+    "difference-over-bound-false": [
+      "large-literal",
+      "minus",
+      "verdict/verified_false"
+    ],
+    "division-by-zero": [
+      "reason/division_by_zero",
+      "verdict/invalid_claim"
+    ],
+    "division-by-zero-expression": [
+      "reason/division_by_zero",
+      "verdict/invalid_claim"
+    ],
+    "division-exact-true": [
+      "divide",
+      "verdict/verified_true"
+    ],
+    "double-unary-true": [
+      "minus",
+      "plus",
+      "verdict/verified_true"
+    ],
+    "empty": [
+      "reason/empty",
+      "verdict/invalid_claim"
+    ],
+    "fraction-decimal-true": [
+      "decimal",
+      "divide",
+      "verdict/verified_true"
+    ],
+    "fraction-repeat-true": [
+      "divide",
+      "plus",
+      "verdict/verified_true"
+    ],
+    "fraction-scale-false": [
+      "divide",
+      "verdict/verified_false"
+    ],
+    "fraction-scale-true": [
+      "divide",
+      "verdict/verified_true"
+    ],
+    "invalid-number-double-dot": [
+      "reason/invalid_number",
+      "verdict/invalid_claim"
+    ],
+    "invalid-number-trailing-dot": [
+      "reason/invalid_number",
+      "verdict/invalid_claim"
+    ],
+    "letters": [
+      "reason/unexpected_character",
+      "verdict/invalid_claim"
+    ],
+    "max-literal-true": [
+      "large-literal",
+      "minus",
+      "verdict/verified_true"
+    ],
+    "messy-whitespace-true": [
+      "multiply",
+      "parentheses",
+      "plus",
+      "verdict/verified_true"
+    ],
+    "min-decimal-true": [
+      "decimal",
+      "large-literal",
+      "multiply",
+      "verdict/verified_true"
+    ],
+    "missing-equals": [
+      "reason/missing_equals",
+      "verdict/invalid_claim"
+    ],
+    "multiple-equals": [
+      "reason/multiple_equals",
+      "verdict/invalid_claim"
+    ],
+    "multiplication-true": [
+      "multiply",
+      "verdict/verified_true"
+    ],
+    "negative-division-true": [
+      "decimal",
+      "divide",
+      "minus",
+      "verdict/verified_true"
+    ],
+    "nested-parentheses-true": [
+      "minus",
+      "multiply",
+      "nested",
+      "parentheses",
+      "plus",
+      "verdict/verified_true"
+    ],
+    "object-equation-wins": [
+      "embedded-equation",
+      "object",
+      "plus",
+      "verdict/verified_false"
+    ],
+    "object-split-false": [
+      "object",
+      "plus",
+      "verdict/verified_false"
+    ],
+    "object-split-true": [
+      "object",
+      "plus",
+      "verdict/verified_true"
+    ],
+    "overflow-multiply": [
+      "reason/overflow",
+      "verdict/invalid_claim"
+    ],
+    "overflow-small-product": [
+      "reason/overflow",
+      "verdict/invalid_claim"
+    ],
+    "parentheses-true": [
+      "multiply",
+      "parentheses",
+      "plus",
+      "verdict/verified_true"
+    ],
+    "persian-decimal-multiply-true": [
+      "decimal",
+      "multiply",
+      "persian",
+      "verdict/verified_true"
+    ],
+    "persian-digits-true": [
+      "persian",
+      "plus",
+      "verdict/verified_true"
+    ],
+    "plus-unary-true": [
+      "plus",
+      "verdict/verified_true"
+    ],
+    "precedence-false": [
+      "multiply",
+      "plus",
+      "verdict/verified_false"
+    ],
+    "precedence-true": [
+      "multiply",
+      "plus",
+      "verdict/verified_true"
+    ],
+    "sensitive-email": [
+      "reason/personal_email",
+      "verdict/sensitive_refused"
+    ],
+    "sensitive-long-digits": [
+      "reason/long_digit_sequence_card_or_account",
+      "verdict/sensitive_refused"
+    ],
+    "sensitive-password": [
+      "reason/credential",
+      "verdict/sensitive_refused"
+    ],
+    "subtraction-negative-true": [
+      "minus",
+      "verdict/verified_true"
+    ],
+    "syntax-empty-parentheses": [
+      "reason/syntax_error",
+      "verdict/invalid_claim"
+    ],
+    "syntax-missing-rhs": [
+      "reason/syntax_error",
+      "verdict/invalid_claim"
+    ],
+    "too-long": [
+      "reason/too_long",
+      "verdict/invalid_claim"
+    ],
+    "unary-minus-true": [
+      "minus",
+      "multiply",
+      "verdict/verified_true"
+    ],
+    "unexpected-character": [
+      "reason/unexpected_character",
+      "verdict/invalid_claim"
+    ],
+    "whitespace": [
+      "reason/empty",
+      "verdict/invalid_claim"
+    ]
+  }
+}
+</script>
+<script>
+const $=id=>document.getElementById(id),m=JSON.parse($('data').textContent),all=new Set(Object.values(m.tags).flat()),fmt=n=>n.toLocaleString('fa-IR');
+let picks=new Set(m.examples.multi),filter=false;
+const rules={'verdict/verified_true':'درست','verdict/verified_false':'نادرست','verdict/invalid_claim':'نامعتبر','verdict/sensitive_refused':'رد حساس','persian':'ارقام فارسی','arabic-indic':'ارقام عربی','divide':'تقسیم'};
+const cards=m.order.map(id=>{
+ const b=document.createElement('button');b.innerHTML='<b></b><small></small>';b.lastChild.textContent=m.tags[id].join(' · ');
+ b.onclick=()=>{if(picks.has(id))picks.delete(id);else if(picks.size<m.budget)picks.add(id);render()};$('cards').append(b);return [id,b];
+});
+function render(){
+ const seen=new Set([...picks].flatMap(id=>m.tags[id])),valid=picks.size===8&&Object.keys(rules).slice(0,4).every(t=>seen.has(t));
+ const hit=valid&&seen.size>=18&&Object.keys(rules).every(t=>seen.has(t));
+ $('points').textContent=fmt(seen.size);$('dial').style.setProperty('--p',seen.size/28*100+'%');$('count').textContent=fmt(picks.size)+' از ۸ انتخاب';
+ $('state').textContent=hit?'هر سه ویژگی و سقف امتیاز را داری':valid?'انتخاب معتبر است، چالش ویژه هنوز کامل نشده':picks.size===8?'هر چهار نوع نتیجه الزامی است':'تا تکمیل فهرست، '+fmt(8-picks.size)+' انتخاب مانده';
+ $('state').className=valid?'':'bad';$('criteria').replaceChildren();
+ for(const [k,v] of Object.entries(rules)){let s=document.createElement('span');s.textContent=(seen.has(k)?'✓ ':'○ ')+v;s.className=seen.has(k)?'hit':'';$('criteria').append(s)}
+ $('gaps').textContent=[...all].filter(t=>!seen.has(t)).join(' · ');
+ for(const [id,b] of cards){const on=picks.has(id);b.className=on?'on':'';b.hidden=filter&&!on;b.disabled=!on&&picks.size>=8;b.setAttribute('aria-pressed',String(on));b.firstChild.textContent=(on?'✓ ':'+'+m.tags[id].filter(t=>!seen.has(t)).length+' ')+id}
+ $('download').disabled=!valid||!/^[a-z][a-z0-9-]{1,39}$/.test($('alias').value);
+ $('filter').textContent=filter?'همهٔ نمونه‌ها':'فقط انتخاب‌شده‌ها';
+}
+document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{picks=new Set(m.examples[b.dataset.e]||[]);filter=false;render()});
+$('filter').onclick=()=>{filter=!filter;render()};$('alias').oninput=render;
+$('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({mission:m.mission,alias:$('alias').value,ids:[...picks].sort()},null,2)],{type:'application/json'}));a.download='my-entry.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+render();
+</script></html>

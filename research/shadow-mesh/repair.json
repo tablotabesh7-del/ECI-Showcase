@@ -1,0 +1,108 @@
+{
+  "packet": {
+    "baselines": {
+      "edges": 11,
+      "stride": 15
+    },
+    "beats_baselines": true,
+    "cost": {
+      "measured_compute": null,
+      "selected_cases": 8
+    },
+    "covered": 18,
+    "delta": 3,
+    "eligible": true,
+    "entry": {
+      "alias": "local-repair",
+      "ids": [
+        "arabic-indic-digits-true",
+        "division-exact-true",
+        "multiple-equals",
+        "nested-parentheses-true",
+        "object-equation-wins",
+        "overflow-multiply",
+        "persian-decimal-multiply-true",
+        "sensitive-password"
+      ],
+      "mission": "shadow-coverage-01"
+    },
+    "extension_met": true,
+    "gaps": [
+      {
+        "tag": "large-literal",
+        "witness": "max-literal-true"
+      },
+      {
+        "tag": "reason/division_by_zero",
+        "witness": "division-by-zero"
+      },
+      {
+        "tag": "reason/empty",
+        "witness": "empty"
+      },
+      {
+        "tag": "reason/invalid_number",
+        "witness": "invalid-number-double-dot"
+      },
+      {
+        "tag": "reason/long_digit_sequence_card_or_account",
+        "witness": "sensitive-long-digits"
+      },
+      {
+        "tag": "reason/missing_equals",
+        "witness": "missing-equals"
+      },
+      {
+        "tag": "reason/personal_email",
+        "witness": "sensitive-email"
+      },
+      {
+        "tag": "reason/syntax_error",
+        "witness": "syntax-missing-rhs"
+      },
+      {
+        "tag": "reason/too_long",
+        "witness": "too-long"
+      },
+      {
+        "tag": "reason/unexpected_character",
+        "witness": "unexpected-character"
+      }
+    ],
+    "limitations": "Public synthetic cases. Tag coverage alone cannot establish defect detection, independence or generalization.",
+    "next_challenge": {
+      "budget": 8,
+      "minimum_tags": 18,
+      "require_all_verdicts": true,
+      "target": "find a distinct selection covering Persian, Arabic-Indic and division, or refute the bound"
+    },
+    "poic": null,
+    "possible": 28,
+    "review": "not_started",
+    "scorer_sha256": "fe28aefea4cb9bad9f55176b08ec381ce8aae255eaf93eaf7302d17845879779",
+    "selection_sha256": "33cedb7ed4bfc07a8dd5a7e317c63792cd73290c58a7e5ac2e69b96ae8c900f0",
+    "signature": null,
+    "suite_sha256": "1d9d084a5b6545d5067c3ed50ff2c2f46a7a9864a9d6c30a3006bd142308e250",
+    "tags": [
+      "arabic-indic",
+      "decimal",
+      "divide",
+      "embedded-equation",
+      "minus",
+      "multiply",
+      "nested",
+      "object",
+      "parentheses",
+      "persian",
+      "plus",
+      "reason/credential",
+      "reason/multiple_equals",
+      "reason/overflow",
+      "verdict/invalid_claim",
+      "verdict/sensitive_refused",
+      "verdict/verified_false",
+      "verdict/verified_true"
+    ]
+  },
+  "sha256": "80313a15b2edfb987bc93a53058ed753784130193ceb52abf1019f41fe998a14"
+}

@@ -1,0 +1,14 @@
+{
+  "alias": "local-frontier",
+  "ids": [
+    "nested-parentheses-true",
+    "persian-decimal-multiply-true",
+    "arabic-indic-digits-true",
+    "object-equation-wins",
+    "division-by-zero",
+    "sensitive-password",
+    "missing-equals",
+    "multiple-equals"
+  ],
+  "mission": "shadow-coverage-01"
+}

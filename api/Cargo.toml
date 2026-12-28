@@ -6,3 +6,6 @@ description = "ECI Public Island Federation public API + MCP server (exact synth
 license = "MIT"
 
 [dependencies]
+
+[features]
+am-mep = []

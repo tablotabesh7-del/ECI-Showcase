@@ -6,6 +6,42 @@
   "description": "Synthetic data only. Verified receipts only rank. eci_verify uses exact rational arithmetic (eci-exact-arithmetic-v3). External users 0, revenue 0 (2026-12-26)."
  },
  "paths": {
+  "/v1/shadow/coverage": {
+   "get": {
+    "summary": "Read the synthetic catalog and challenge (am-mep feature)",
+    "responses": {
+     "200": {"description": "Pinned mission, coverage tags and examples"},
+     "429": {"description": "Rate limit"},
+     "503": {"description": "Disabled"}
+    }
+   }
+  },
+  "/v1/shadow/coverage/preview": {
+   "post": {
+    "summary": "Score eight public IDs without registering an island (am-mep feature)",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": ["ids"],
+        "additionalProperties": false,
+        "properties": {
+         "ids": {"type": "array", "uniqueItems": true, "minItems": 8, "maxItems": 8, "items": {"type": "string"}}
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {"description": "Unsigned preview, eligibility, score, gaps and next challenge"},
+     "400": {"description": "Invalid selection"},
+     "429": {"description": "Rate limit"},
+     "503": {"description": "Disabled"}
+    }
+   }
+  },
   "/health": {
    "get": {
     "summary": "health",

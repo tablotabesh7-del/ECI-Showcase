@@ -1,0 +1,181 @@
+{
+  "rows": [
+    {
+      "entry": {
+        "mission": "shadow-coverage-01",
+        "alias": "local-greedy",
+        "ids": [
+          "division-by-zero",
+          "empty",
+          "fraction-decimal-true",
+          "missing-equals",
+          "multiple-equals",
+          "nested-parentheses-true",
+          "object-equation-wins",
+          "sensitive-password"
+        ]
+      },
+      "selection_sha256": "4136a20e31c1b7c562b30ec79edef14469ab1e60d15c36824b4596ce534bfb4c",
+      "covered": 18,
+      "eligible": true,
+      "baselines": [
+        11,
+        15
+      ],
+      "delta": 3,
+      "extension_met": false,
+      "missing": [
+        "arabic-indic",
+        "large-literal",
+        "persian",
+        "reason/invalid_number",
+        "reason/long_digit_sequence_card_or_account",
+        "reason/overflow",
+        "reason/personal_email",
+        "reason/syntax_error",
+        "reason/too_long",
+        "reason/unexpected_character"
+      ]
+    },
+    {
+      "entry": {
+        "mission": "shadow-coverage-01",
+        "alias": "local-frontier",
+        "ids": [
+          "arabic-indic-digits-true",
+          "division-by-zero",
+          "missing-equals",
+          "multiple-equals",
+          "nested-parentheses-true",
+          "object-equation-wins",
+          "persian-decimal-multiply-true",
+          "sensitive-password"
+        ]
+      },
+      "selection_sha256": "c474bee2bc6cc7612a868055db9405163f0d3190d972ce696dd86c144d9e54ae",
+      "covered": 18,
+      "eligible": true,
+      "baselines": [
+        11,
+        15
+      ],
+      "delta": 3,
+      "extension_met": false,
+      "missing": [
+        "divide",
+        "large-literal",
+        "reason/empty",
+        "reason/invalid_number",
+        "reason/long_digit_sequence_card_or_account",
+        "reason/overflow",
+        "reason/personal_email",
+        "reason/syntax_error",
+        "reason/too_long",
+        "reason/unexpected_character"
+      ]
+    },
+    {
+      "entry": {
+        "mission": "shadow-coverage-01",
+        "alias": "local-one-swap",
+        "ids": [
+          "arabic-indic-digits-true",
+          "division-exact-true",
+          "missing-equals",
+          "multiple-equals",
+          "nested-parentheses-true",
+          "object-equation-wins",
+          "persian-decimal-multiply-true",
+          "sensitive-password"
+        ]
+      },
+      "selection_sha256": "1ab7d4b5e22981a2f15a3a3cbe0771b32083c5c2a55228579185d2b18c640251",
+      "covered": 18,
+      "eligible": true,
+      "baselines": [
+        11,
+        15
+      ],
+      "delta": 3,
+      "extension_met": true,
+      "missing": [
+        "large-literal",
+        "reason/division_by_zero",
+        "reason/empty",
+        "reason/invalid_number",
+        "reason/long_digit_sequence_card_or_account",
+        "reason/overflow",
+        "reason/personal_email",
+        "reason/syntax_error",
+        "reason/too_long",
+        "reason/unexpected_character"
+      ]
+    },
+    {
+      "entry": {
+        "mission": "shadow-coverage-01",
+        "alias": "local-repair",
+        "ids": [
+          "arabic-indic-digits-true",
+          "division-exact-true",
+          "multiple-equals",
+          "nested-parentheses-true",
+          "object-equation-wins",
+          "overflow-multiply",
+          "persian-decimal-multiply-true",
+          "sensitive-password"
+        ]
+      },
+      "selection_sha256": "33cedb7ed4bfc07a8dd5a7e317c63792cd73290c58a7e5ac2e69b96ae8c900f0",
+      "covered": 18,
+      "eligible": true,
+      "baselines": [
+        11,
+        15
+      ],
+      "delta": 3,
+      "extension_met": true,
+      "missing": [
+        "large-literal",
+        "reason/division_by_zero",
+        "reason/empty",
+        "reason/invalid_number",
+        "reason/long_digit_sequence_card_or_account",
+        "reason/missing_equals",
+        "reason/personal_email",
+        "reason/syntax_error",
+        "reason/too_long",
+        "reason/unexpected_character"
+      ]
+    }
+  ],
+  "checkpoint": {
+    "payload": {
+      "version": 1,
+      "mission": "shadow-coverage-01",
+      "showcase": "https://github.com/Arash-Mansourpour/ECI-Showcase",
+      "founder": "Arash Mansourpour",
+      "issuer": "6cdbd1b1b3ce5e639217a670c4754bd8be73443b0a2a6ab0b87093344a58fbaf",
+      "source_commit": "be7d58e1b8cc3dd4c7cce37ff4fbe9895c9c5582",
+      "capability": {
+        "protocol": "AM-MEP/0.1",
+        "budget": 8,
+        "input": "catalog ids",
+        "network": false,
+        "permissions": [],
+        "replay": "python arena.py replay <receipt>"
+      },
+      "manifest": "63d5f48d044fe8748e9ddddbf096bd225a9921d05538308d75e51d231cb34af9",
+      "reference_sha256": "62ab06d4dc79421c207d7d7f8f60f6b9d776088630b71d26385fffbd734d8178",
+      "suite": "1d9d084a5b6545d5067c3ed50ff2c2f46a7a9864a9d6c30a3006bd142308e250",
+      "count": 4,
+      "merkle_root": "64e41f6f6eb5f5e545fd3ece2b270fe71a3fa807218c600c5cfc0728efad2c0f",
+      "scope": "synthetic local coverage only",
+      "independent": false,
+      "sealed_evaluation": false,
+      "credit": null,
+      "promotion": false
+    },
+    "signature": "teE0cGofoTmGu1dhVWpKW0idXOUVtgFVELOC/A/64cofbdRd7QLnfYLPgt52FMx+xeP8qPzNjcLqn4elLDp8AA=="
+  }
+}
